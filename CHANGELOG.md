@@ -10,6 +10,8 @@ GitHub Release.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-26
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -70,7 +72,8 @@ GitHub Release.
 - The "Test the ORES outage map" action counted the incidents against the system clock
   instead of the service clock (tests failed once the fixture date was past).
 
-[Unreleased]: https://github.com/gboulvin/Gladys-ORES/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/gboulvin/Gladys-ORES/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/gboulvin/Gladys-ORES/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/gboulvin/Gladys-ORES/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/gboulvin/Gladys-ORES/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/gboulvin/Gladys-ORES/releases/tag/v0.1.0
