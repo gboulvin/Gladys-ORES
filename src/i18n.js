@@ -190,18 +190,28 @@ export function tr(language, key, vars = {}) {
   return ml(key, vars)[resolveLanguage(language)];
 }
 
+// Intl formatters hold native memory the GC does not see: build one per
+// language once and reuse it, rather than at every call.
+const dateFormats = new Map();
+
 /** A date in the language of the user, Belgian time. */
 export function formatDate(date, language) {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
     return tr(language, 'unknownDate');
   }
-  return new Intl.DateTimeFormat(LOCALES[resolveLanguage(language)], {
-    timeZone: TIME_ZONE,
-    day: '2-digit',
-    month: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(date);
+  const locale = LOCALES[resolveLanguage(language)];
+  let format = dateFormats.get(locale);
+  if (!format) {
+    format = new Intl.DateTimeFormat(locale, {
+      timeZone: TIME_ZONE,
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    dateFormats.set(locale, format);
+  }
+  return format.format(date);
 }
 
 export const MESSAGE_KEYS = Object.keys(MESSAGES);
